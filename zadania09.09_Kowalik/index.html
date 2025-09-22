@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Walidacja hasła</title>
+</head>
+<body>
+  <form onsubmit="return sprawdzHaslo()">
+    <input type="password" id="haslo1" placeholder="Hasło"><br>
+    <input type="password" id="haslo2" placeholder="Powtórz hasło"><br>
+    <input type="number" id="wiek" placeholder="Wiek"><br>
+    <button type="submit">Zaloguj</button>
+  </form>
+
+  <script>
+    function sprawdzHaslo() {
+      let h1 = document.getElementById("haslo1").value;
+      let h2 = document.getElementById("haslo2").value;
+      let wiek = document.getElementById("wiek").value;
+
+      if (h1.length < 8) {
+        alert("Hasło za krótkie!");
+        return false;
+      }
+      if (!/[0-9]/.test(h1) || !/[a-zA-Z]/.test(h1)) {
+        alert("Hasło musi zawierać litery i cyfry!");
+        return false;
+      }
+      if (h1 !== h2) {
+        alert("Hasła nie są identyczne!");
+        return false;
+      }
+
+      if (wiek >= 18) {
+        alert("Witaj na stronie z psami");
+        window.location.href = "psy.html";
+      } else {
+        alert("Witaj na stronie z kotami");
+        window.location.href = "koty.html";
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
